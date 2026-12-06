@@ -1,0 +1,10 @@
+{
+  "name": "aether-angel-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aether — небесная мастерская: генератор сияющих пирамид из ангелов",
+  "scripts": {
+    "start": "node serve.js",
+    "fonts": "node scripts/fetch-fonts.js"
+  }
+}

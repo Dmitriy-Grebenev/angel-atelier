@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#05040b" />
+  <meta name="description" content="Aether — небесная мастерская. Соберите сияющую пирамиду из ангелов, скопируйте её или сохраните картину." />
+  <title>Aether — генератор ангелов</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😇</text></svg>" />
+  <link rel="preload" href="fonts/unbounded-normal-300_700-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/manrope-normal-300_800-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-blob aurora-blob--1"></span>
+    <span class="aurora-blob aurora-blob--2"></span>
+    <span class="aurora-blob aurora-blob--3"></span>
+    <span class="aurora-blob aurora-blob--4"></span>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1.2c.62 5.94 4.86 10.18 10.8 10.8-5.94.62-10.18 4.86-10.8 10.8C11.38 16.86 7.14 12.62 1.2 12 7.14 11.38 11.38 7.14 12 1.2Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Aether</span>
+        <span class="brand-sub">angel atelier</span>
+      </div>
+      <div class="topbar-status">
+        <span class="pulse"></span>
+        <span>небеса на связи</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">
+          <span class="eyebrow-star">✦</span>
+          небесная мастерская
+          <span class="eyebrow-sep">/</span>
+          2026
+        </p>
+        <h1 class="title">
+          <span class="title-main">Генератор</span>
+          <span class="title-accent">ангелов</span>
+        </h1>
+        <p class="lede">Соберите сияющий хор — от скромной троицы до десяти ярусов. Выберите образ, скопируйте пирамиду или сохраните её как картину.</p>
+      </section>
+
+      <section class="studio" aria-label="Мастерская ангелов">
+        <div class="stage-card" id="stageCard">
+          <div class="stage-head">
+            <span class="stage-label"><span class="live-dot"></span> живая пирамида</span>
+            <span class="stage-index">A—01</span>
+          </div>
+
+          <div class="stage" id="stage" title="Нажмите на сцену, чтобы рассыпать искры">
+            <div class="halo" aria-hidden="true"></div>
+            <div class="orbit orbit--one" aria-hidden="true"></div>
+            <div class="orbit orbit--two" aria-hidden="true"></div>
+            <div class="spotlight" aria-hidden="true"></div>
+            <div class="pyramid" id="pyramid" role="img"></div>
+          </div>
+
+          <div class="stage-foot">
+            <span class="stage-hint">нажмите на сцену ✦</span>
+            <span class="stage-total" id="stageTotal"></span>
+          </div>
+        </div>
+
+        <aside class="console" aria-label="Настройки">
+          <div class="console-head">
+            <span class="console-title">Настройки</span>
+            <span class="console-badge">live</span>
+          </div>
+
+          <div class="control control--rows">
+            <div class="control-head">
+              <label for="rows">Ярусов</label>
+              <output class="control-value" id="rowsOut" for="rows">5</output>
+            </div>
+            <input type="range" id="rows" min="1" max="10" step="1" value="5" />
+            <div class="range-scale"><span>1</span><span>10</span></div>
+          </div>
+
+          <div class="divider divider--a" role="presentation"></div>
+
+          <div class="control control--chips">
+            <div class="control-head">
+              <span class="label" id="chipsLabel">Образ</span>
+            </div>
+            <div class="chips" id="chips" role="radiogroup" aria-labelledby="chipsLabel"></div>
+            <p class="chip-caption" id="chipCaption">ангел</p>
+          </div>
+
+          <div class="divider divider--b" role="presentation"></div>
+
+          <label class="switch-row">
+            <span class="switch-copy">
+              <span class="switch-title">Слова «мы»</span>
+              <span class="switch-sub">оправа каждого яруса</span>
+            </span>
+            <span class="switch">
+              <input type="checkbox" id="words" checked />
+              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            </span>
+          </label>
+
+          <div class="actions">
+            <button class="btn btn--primary" id="pngBtn" type="button">
+              <span>Скачать PNG</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2v8m0 0 3.2-3.2M8 10 4.8 6.8M3 13.2h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="actions-row">
+              <button class="btn btn--ghost" id="copyBtn" type="button">Скопировать</button>
+              <button class="btn btn--ghost" id="randomBtn" type="button">Случайно</button>
+            </div>
+          </div>
+
+          <p class="console-note">png · высокое разрешение</p>
+        </aside>
+      </section>
+
+      <footer class="foot">
+        <span>© 2026 Aether Atelier</span>
+        <span class="foot-quote">каждый хор начинается с одного ангела</span>
+        <span>сделано с любовью</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
